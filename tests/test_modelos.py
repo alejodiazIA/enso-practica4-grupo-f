@@ -50,6 +50,12 @@ class ModelosTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ml.cargar(path)
 
+    def test_ultima_ventana_llega_al_fin_del_csv(self):
+        data = self.data[:-3 * 288]
+        optimized, holdout = ml.optimizar(data, "Perfil semanal", 30, 10, 5, 5)
+        self.assertEqual(len(optimized["ventanas"]), 2)
+        self.assertEqual(holdout["hora"][-1], data["hora"][-1])
+
     def test_rechaza_ventanas_invalidas(self):
         with self.assertRaises(ValueError):
             ml.separar(self.data, 365, 30)

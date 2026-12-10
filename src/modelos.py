@@ -165,12 +165,18 @@ def optimizar(data, method, base, step, validation, test):
     first = timestamps[0]
     end = timestamps[-1] + np.timedelta64(PASO, "m")
     days = lambda n: np.timedelta64(n, "D")
-    cuts = []
-    boundary = first + days(base)
-    while boundary + days(validation + test) <= end:
-        cuts.append(timestamps.searchsorted([boundary, boundary + days(validation),
-                                             boundary + days(validation + test)]))
-        boundary += days(step)
+    initial = first + days(base)
+    final = end - days(validation + test)
+    boundaries = list(np.arange(initial, final + np.timedelta64(PASO, "m"), days(step)))
+    # Evalúa también hasta el final del CSV. Sustituye la última ventana
+    # periódica si sus bloques de validación y test se solaparían.
+    if boundaries and boundaries[-1] < final:
+        if final - boundaries[-1] < days(validation + test):
+            boundaries.pop()
+        boundaries.append(final)
+    cuts = [timestamps.searchsorted([boundary, boundary + days(validation),
+                                    boundary + days(validation + test)])
+            for boundary in boundaries]
     if not cuts or any(min(a, b - a, c - b) < 2 for a, b, c in cuts):
         raise ValueError("No hay datos suficientes para las ventanas de optimización.")
     report = []

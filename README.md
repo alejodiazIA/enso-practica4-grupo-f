@@ -48,3 +48,5 @@ python -m src.app --modelo modelo.json
 - Este incremento funciona sobre CSV locales y se centra en el subsistema de demanda. Los modelos estacionales no incorporan meteorología ni festivos y pueden perder precisión en cambios de régimen.
 
 `src/modelos.py` concentra datos, predicción y persistencia. `src/app.py` gestiona interfaz y consola. El código usa nombres de dominio en español, convenciones PEP 8 y unidades explícitas. Las comprobaciones automatizadas se ejecutan con `python -m unittest discover -s tests -v`.
+
+La [demostración reproducible](docs/demostracion.md) recoge los comandos con los CSV oficiales, los resultados y la trazabilidad con Taiga.
