@@ -159,6 +159,8 @@ def entrenar(data, method, param, train_days, test_days):
 def optimizar(data, method, base, step, validation, test):
     if min(base, step, validation, test) < 1 or not len(data):
         raise ValueError("Introduce ventanas positivas y carga datos limpios.")
+    if step < validation + test:
+        raise ValueError("El incremento debe cubrir al menos la suma de validación y test.")
     timestamps = data["hora"]
     first = timestamps[0]
     end = timestamps[-1] + np.timedelta64(PASO, "m")
@@ -168,7 +170,7 @@ def optimizar(data, method, base, step, validation, test):
     while boundary + days(validation + test) <= end:
         cuts.append(timestamps.searchsorted([boundary, boundary + days(validation),
                                              boundary + days(validation + test)]))
-        boundary += days(max(step, validation + test))
+        boundary += days(step)
     if not cuts or any(min(a, b - a, c - b) < 2 for a, b, c in cuts):
         raise ValueError("No hay datos suficientes para las ventanas de optimización.")
     report = []
@@ -202,6 +204,12 @@ def cargar(path):
                 or not np.isfinite(weights).all()):
             raise ValueError("esquema incompatible")
         datetime.fromisoformat(model["fin_entrenamiento"])
+        for entry in model.get("ventanas", []):
+            counts = entry["filas"]
+            if (len(counts) != 3 or any(type(n) is not int or n < 2 for n in counts)
+                    or entry["parametro"] not in METODOS[method]
+                    or not np.isfinite(entry["metricas"]["MAE"]) or entry["metricas"]["MAE"] < 0):
+                raise ValueError("ventana inválida")
         scores = model["metricas"]
         if not all(np.isfinite(scores[k]) and scores[k] >= 0 for k in ("MAE", "RMSE")):
             raise ValueError("métricas inválidas")
