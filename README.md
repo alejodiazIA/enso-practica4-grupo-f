@@ -47,4 +47,14 @@ python -m src.app --modelo modelo.json
 - Usar las fechas del CSV completo en una gráfica incluye tramos ya vistos durante el ajuste. Para comparar rendimiento fuera de muestra usa **Test del modelo**. Los CSV de previsión y optimización comparten un tramo de histórico.
 - Este incremento funciona sobre CSV locales y se centra en el subsistema de demanda. Los modelos estacionales no incorporan meteorología ni festivos y pueden perder precisión en cambios de régimen.
 
-`src/modelos.py` concentra datos, predicción y persistencia. `src/app.py` gestiona interfaz y consola. El código usa nombres de dominio en español, convenciones PEP 8 y unidades explícitas. Las comprobaciones automatizadas se ejecutan con `python -m unittest discover -s tests -v`.
+`src/modelos.py` concentra datos, predicción y persistencia. `src/app.py` gestiona interfaz y consola. El código usa nombres de dominio en español, convenciones PEP 8 y unidades explícitas.
+
+## Pruebas e integración continua
+
+Las pruebas se ejecutan con Pytest desde la raíz del repositorio:
+
+```sh
+python -m pytest -v
+```
+
+GitHub Actions ejecuta este comando en Python 3.12 al subir cambios a una rama y al abrir o actualizar una solicitud de cambios dirigida a `main`. El resultado aparece en la pestaña **Actions** del repositorio.
