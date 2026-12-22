@@ -24,13 +24,13 @@ En PowerShell, activa el entorno con `.venv\Scripts\Activate.ps1`. Los CSV ofici
 
    ![Vista previa tras cargar el CSV de previsión](docs/vista-previa.jpg)
 
-3. **Entrenar.** Elige **Regresión armónica** o **Perfil semanal**. Prueba con parámetro 4, 365 días de entrenamiento y 30 días de test. La ficha muestra el método, el hiperparámetro, el final de entrenamiento y MAE, RMSE y MAPE de test. Puedes entrenar ambos y elegir uno en **Modelo activo** dentro de **Curvas de demanda**.
+3. **Entrenar.** Elige **Regresión armónica** o **Perfil semanal**. Prueba con parámetro 4, 365 días de entrenamiento y 30 días de test, y pulsa **Entrenar**. El hiperparámetro admite 2, 4, 8 o 12 en la regresión armónica y 2, 4, 8 o 16 en el perfil semanal. La ficha muestra el método, el hiperparámetro, el final de entrenamiento y MAE, RMSE y MAPE de test. Puedes entrenar ambos y elegir uno en **Modelo activo** dentro de **Curvas de demanda**.
 4. **Visualizar.** En **Curvas de demanda**, elige una ventana y una granularidad de 5 min, 1 hora o 1 día. Consulta **Real**, **Programada**, **Prevista** o **Superpuestas**. La curva prevista se calcula con el modelo activo. Las granularidades agregadas muestran medias de los intervalos correspondientes.
 
    ![Test de 30 días con demanda real, programada y estimada](docs/curvas.jpg)
 
-5. **Guardar y recuperar.** Usa **Guardar JSON…** para persistir el modelo activo. **Cargar JSON…** recupera los parámetros y métricas. Abre un CSV para usar un modelo recuperado en una gráfica. Los JSON se validan al cargar.
-6. **Optimizar.** Con un modelo entrenado o cargado, abre y preprocesa `Dataset_Optimizacion_Demanda.csv`. Conserva activo el método que quieras reentrenar. Prueba con 365 días iniciales, incrementos de 30 días, validación de 7 días y test de 7 días. La ficha registra los tamaños, el hiperparámetro seleccionado y el MAE de test de cada ventana. Guarda el modelo optimizado con **Guardar JSON…**.
+5. **Guardar y recuperar.** Usa **Guardar JSON…** para persistir el modelo activo. **Cargar JSON…** recupera los parámetros y métricas. Abre un CSV para usar un modelo recuperado en una gráfica. El JSON no guarda los datos de test, por lo que con un modelo recuperado la ventana **Test del modelo** muestra el CSV completo. Los JSON se validan al cargar.
+6. **Optimizar.** Con un modelo entrenado o cargado, abre y preprocesa `Dataset_Optimizacion_Demanda.csv`. Conserva activo el método que quieras reentrenar. Prueba con 365 días iniciales, incrementos de 30 días, validación de 7 días y test de 7 días, y pulsa **Optimizar con CSV actual**. El incremento debe ser al menos la suma de validación y test. La ficha registra los tamaños, el hiperparámetro seleccionado y el MAE de test de cada ventana. Guarda el modelo optimizado con **Guardar JSON…**.
 
 El modo de consola usa las mismas rutinas de preprocesado y separación:
 
